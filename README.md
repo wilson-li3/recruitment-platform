@@ -15,4 +15,4 @@ make dev
 
 Then open http://localhost:5173. The defaults work without a `.env` file. To change them, copy `.env.example` to `.env`.
 
-Run the tests with `make test` and the linters with `make lint`.
+Run the tests with `make test` and the linters with `make lint`. The backend tests create and reset their own database, named `recruitment_test_` plus a suffix for the checkout's folder, and leave your data alone.
