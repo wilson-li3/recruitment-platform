@@ -1,0 +1,36 @@
+[project]
+name = "recruitment-platform"
+version = "0.1.0"
+description = "Internship and startup finder"
+requires-python = ">=3.12"
+dependencies = [
+    "alembic>=1.20.1",
+    "fastapi>=0.170.9",
+    "httpx>=0.29.0",
+    "psycopg[binary]>=3.3.11",
+    "pydantic-settings>=2.17.0",
+    "sqlalchemy>=2.1.10",
+    "uvicorn[standard]>=0.58.0",
+]
+
+[build-system]
+requires = ["uv_build>=0.14.0,<0.15.0"]
+build-backend = "uv_build"
+
+[dependency-groups]
+dev = [
+    "pyright>=1.1.414",
+    "pytest>=9.2.0",
+    "ruff>=0.17.8",
+]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "UP", "B", "SIM"]
+
+[tool.pyright]
+include = ["src", "tests", "migrations"]
+venvPath = "."
+venv = ".venv"

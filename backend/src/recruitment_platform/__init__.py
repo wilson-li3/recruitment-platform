@@ -1,0 +1,1 @@
+"""Internship and startup finder."""
