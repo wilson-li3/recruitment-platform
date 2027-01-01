@@ -1,3 +1,6 @@
+# fixed name so every git worktree shares one database container
+name: recruitment-platform
+
 services:
   db:
     image: postgres:17
