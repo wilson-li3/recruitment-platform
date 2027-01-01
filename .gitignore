@@ -1,0 +1,22 @@
+# secrets
+.env
+.env.*
+!.env.example
+
+# personal data: resumes, generated pdfs, exports. never commit this folder
+/private/
+
+# python
+.venv/
+__pycache__/
+*.pyc
+.pytest_cache/
+.ruff_cache/
+
+# node
+node_modules/
+dist/
+
+# misc
+.DS_Store
+*.log

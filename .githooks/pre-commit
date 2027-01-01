@@ -1,0 +1,12 @@
+#!/bin/sh
+# block commits that contain secrets or personal files
+set -e
+if ! command -v gitleaks >/dev/null 2>&1; then
+  echo "gitleaks is not installed. see https://github.com/gitleaks/gitleaks/releases" >&2
+  exit 1
+fi
+if git diff --cached --name-only --diff-filter=ACMR | grep -E '^private/|(^|/)\.env$' >&2; then
+  echo "refusing to commit personal or secret files" >&2
+  exit 1
+fi
+gitleaks git --staged --redact --no-banner
