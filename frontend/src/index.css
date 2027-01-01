@@ -1,0 +1,13 @@
+@import 'tailwindcss';
+
+/* design tokens: restyle the app by changing these */
+@theme {
+  --font-sans: system-ui, sans-serif;
+  --color-surface: #fafafa;
+  --color-ink: #18181b;
+  --color-muted: #63636b;
+}
+
+body {
+  @apply bg-surface text-ink font-sans;
+}
