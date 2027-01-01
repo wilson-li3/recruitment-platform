@@ -1,0 +1,162 @@
+%-------------------------
+% Resume template: "Jake's Resume" by Jake Gutierrez
+% https://github.com/jakegut/resume
+% Based off of https://github.com/sb2nov/resume
+% License: MIT
+%
+% Every person, employer, project and number below is invented.
+%------------------------
+\documentclass[letterpaper,10.5pt]{article}
+
+\usepackage{latexsym}
+\usepackage[empty]{fullpage}
+\usepackage{titlesec}
+\usepackage{marvosym}
+\usepackage[usenames,dvipsnames]{color}
+\usepackage{verbatim}
+\usepackage{enumitem}
+\usepackage[hidelinks]{hyperref}
+\usepackage{fancyhdr}
+\usepackage[english]{babel}
+\usepackage{tabularx}
+\usepackage{fontawesome5}
+\usepackage[default]{sourcesans}
+\input{glyphtounicode}
+
+\pagestyle{fancy}
+\fancyhf{}
+\fancyfoot{}
+\renewcommand{\headrulewidth}{0pt}
+\renewcommand{\footrulewidth}{0pt}
+
+\addtolength{\oddsidemargin}{-0.5in}
+\addtolength{\evensidemargin}{-0.5in}
+\addtolength{\textwidth}{1in}
+\addtolength{\topmargin}{-.5in}
+\addtolength{\textheight}{1.0in}
+
+\urlstyle{same}
+\raggedbottom
+\raggedright
+\setlength{\tabcolsep}{0in}
+\setlength{\footskip}{5pt}
+
+\titleformat{\section}{
+  \vspace{-4pt}\scshape\raggedright\large
+}{}{0em}{}[\color{black}\titlerule \vspace{-5pt}]
+
+\pdfgentounicode=1
+
+%-------------------------
+% Custom commands
+\newcommand{\resumeItem}[1]{
+  \item\small{
+    {#1 \vspace{-2pt}}
+  }
+}
+
+\newcommand{\resumeSubheading}[4]{
+  \vspace{-2pt}\item
+    \begin{tabular*}{0.97\textwidth}[t]{l@{\extracolsep{\fill}}r}
+      \textbf{#1} & #2 \\
+      \textit{\small#3} & \textit{\small #4} \\
+    \end{tabular*}\vspace{-7pt}
+}
+
+\newcommand{\resumeProjectHeading}[2]{
+    \item
+    \begin{tabular*}{0.97\textwidth}{l@{\extracolsep{\fill}}r}
+      \small#1 & #2 \\
+    \end{tabular*}\vspace{-7pt}
+}
+
+\newcommand{\resumeSubItem}[1]{\resumeItem{#1}\vspace{-4pt}}
+
+\newcommand{\sk}[2]{\textbf{#1}\hspace{0.6em}#2\par\vspace{1.5pt}}
+
+\renewcommand\labelitemii{$\vcenter{\hbox{\tiny$\bullet$}}$}
+
+\newcommand{\resumeSubHeadingListStart}{\begin{itemize}[leftmargin=0.15in, label={}]}
+\newcommand{\resumeSubHeadingListEnd}{\end{itemize}}
+\newcommand{\resumeItemListStart}{\begin{itemize}}
+\newcommand{\resumeItemListEnd}{\end{itemize}\vspace{-5pt}}
+
+%-------------------------------------------
+\begin{document}
+
+\begin{center}
+    \textbf{\Huge \scshape Quill Fakename} \\ \vspace{3pt}
+    \small \faPhone\ 555-0100 $|$
+    \faEnvelope\ \href{mailto:quill@example.com}{quill@example.com} $|$
+    \faGlobe\ \href{https://example.com/quill}{example.com/quill}
+\end{center}
+
+%-----------EDUCATION-----------
+\section{Education}
+  \resumeSubHeadingListStart
+    \resumeSubheading
+      {University of Nowhere}{Imaginary Falls, ZZ}
+      {Bachelor of Science in Computer Science}{Sep. 2024 -- May 2028}
+  \resumeSubHeadingListEnd
+
+%-----------EXPERIENCE-----------
+\section{Experience}
+  \resumeSubHeadingListStart
+
+    \resumeSubheading
+      {Software Engineering Intern}{June 2026 -- Aug. 2026}
+      {Bluefern Widget Works}{Imaginary Falls, ZZ}
+      \resumeItemListStart
+        \resumeItem{Built a \textbf{Python} service that sorts widget orders for a team of 6}
+        \resumeItem{Cut nightly report time by 35\% by caching repeated database queries}
+        % \resumeItem{Wrote an unused prototype for a widget color picker}
+        \resumeItem{Saved about \$1,200 a month by removing idle test servers}
+      \resumeItemListEnd
+
+    \resumeSubheading
+      {Lab Assistant}{Jan. 2025 -- May 2025}
+      {Nowhere Robotics Lab}{Imaginary Falls, ZZ}
+      \resumeItemListStart
+        \resumeItem{Wrote \textbf{C++} drivers for a line-following robot used in 2 courses}
+        \resumeItem{Documented the \textbf{setup steps} so new members could start in 1 day}
+        %\resumeItem{Soldered \textbf{spare} boards}
+      \resumeItemListEnd
+
+\begin{comment}
+    \resumeSubheading
+      {Barista}{May 2024 -- Aug. 2024}
+      {The Pretend Bean}{Imaginary Falls, ZZ}
+      \resumeItemListStart
+        \resumeItem{Served drinks during the morning rush}
+      \resumeItemListEnd
+\end{comment}
+
+  \resumeSubHeadingListEnd
+
+%-----------PROJECTS-----------
+\section{Projects}
+    \resumeSubHeadingListStart
+      \resumeProjectHeading
+          {\textbf{Lanternfish} $|$ \emph{TypeScript, React, PostgreSQL}}{Mar. 2026}
+          \resumeItemListStart
+            \resumeItem{Made a reading-list app with \textbf{full-text search} over 5,000 entries}
+            \resumeItem{Added tests that raised line coverage from 40\% to 85\%}
+          \resumeItemListEnd
+      \resumeProjectHeading
+          {\textbf{Pocket Orrery} $|$ \emph{Java, OpenGL}}{Nov. 2025}
+          \resumeItemListStart
+            \resumeItem{Drew a model solar system that runs at 60 frames per second}
+          \resumeItemListEnd
+    \resumeSubHeadingListEnd
+
+%-----------SKILLS-----------
+\section{Technical Skills}
+ \begin{itemize}[leftmargin=0.15in, label={}]
+    \small{\item{
+     \sk{Languages}{Python, C, C++, Java, TypeScript, SQL}
+     \sk{Frameworks}{FastAPI, React, JUnit, pytest}
+     \sk{Tools}{Git, Docker, Linux, PostgreSQL}
+    }}
+ \end{itemize}
+
+\end{document}
