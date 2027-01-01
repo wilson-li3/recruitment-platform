@@ -6,6 +6,10 @@
 # personal data: resumes, generated pdfs, exports. never commit this folder
 /private/
 
+# local claude workstream state and worktrees
+/.claude/workstreams.json
+/.claude/worktrees/
+
 # python
 .venv/
 __pycache__/
