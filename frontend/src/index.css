@@ -10,6 +10,14 @@
   --color-line: #e6e6e3;
   --color-on-ink: #ffffff;
   --color-flag: #8a5a00;
+  --color-raised: #ffffff;
+  --color-chip: #f1f1ef;
+  --color-scrim: rgb(27 27 26 / 0.32);
+
+  /* things that float above the page */
+  --shadow-float:
+    0 1px 2px rgb(27 27 26 / 0.06), 0 10px 30px -8px rgb(27 27 26 / 0.18);
+  --ease-out-strong: cubic-bezier(0.23, 1, 0.32, 1);
 
   /* company monograms: tint behind, mark on top */
   --color-tint-1: #fbe0fa;
@@ -43,5 +51,129 @@ body {
     outline: 2px solid var(--color-ink);
     outline-offset: 4px;
     border-radius: 4px;
+  }
+}
+
+/* search: a white pill that grows out of its round button. nothing is clipped,
+   so its rounded ends and shadow draw the same in every browser */
+.search-pill {
+  width: 3.5rem;
+  visibility: hidden;
+  transition:
+    width 240ms var(--ease-out-strong),
+    visibility 240ms;
+}
+
+.search-pill[data-open='true'] {
+  width: min(24rem, calc(100vw - 11rem));
+  visibility: visible;
+  /* visible at once, so the input can take focus as it opens */
+  transition: width 240ms var(--ease-out-strong);
+}
+
+/* the browser's clear button is blue; draw ours in the muted ink */
+.search-pill input::-webkit-search-cancel-button {
+  -webkit-appearance: none;
+  width: 1rem;
+  height: 1rem;
+  cursor: pointer;
+  background: var(--color-muted);
+  mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath d='M4 4l8 8M12 4l-8 8' stroke='black' stroke-width='1.8' stroke-linecap='round'/%3E%3C/svg%3E")
+    center / contain no-repeat;
+}
+
+/* a shadow at an edge means there is more to scroll to */
+.scroll-hint {
+  background:
+    linear-gradient(var(--color-raised) 30%, transparent) top / 100% 40px,
+    linear-gradient(transparent, var(--color-raised) 70%) bottom / 100% 40px,
+    radial-gradient(farthest-side at 50% 0, rgb(27 27 26 / 0.14), transparent)
+      top / 100% 14px,
+    radial-gradient(
+        farthest-side at 50% 100%,
+        rgb(27 27 26 / 0.14),
+        transparent
+      )
+      bottom / 100% 14px;
+  background-repeat: no-repeat;
+  background-attachment: local, local, scroll, scroll;
+}
+
+/* filters: a centred dialog, or a bottom sheet on narrow screens */
+.filter-dialog {
+  opacity: 0;
+  transform: scale(0.97);
+  transition:
+    opacity 150ms var(--ease-out-strong),
+    transform 150ms var(--ease-out-strong),
+    overlay 150ms allow-discrete,
+    display 150ms allow-discrete;
+}
+
+.filter-dialog[open] {
+  opacity: 1;
+  transform: none;
+  transition-duration: 220ms;
+
+  @starting-style {
+    opacity: 0;
+    transform: scale(0.97);
+  }
+}
+
+.filter-dialog::backdrop {
+  background: var(--color-scrim);
+  opacity: 0;
+  transition:
+    opacity 150ms ease,
+    overlay 150ms allow-discrete,
+    display 150ms allow-discrete;
+}
+
+.filter-dialog[open]::backdrop {
+  opacity: 1;
+
+  @starting-style {
+    opacity: 0;
+  }
+}
+
+@media (max-width: 640px) {
+  .filter-dialog {
+    width: 100%;
+    max-width: 100%;
+    margin: auto 0 0;
+    border-radius: 24px 24px 0 0;
+  }
+
+  .filter-dialog,
+  .filter-dialog[open] {
+    transition-timing-function: cubic-bezier(0.32, 0.72, 0, 1);
+  }
+
+  .filter-dialog:not([open]) {
+    transform: translateY(100%);
+  }
+
+  .filter-dialog[open] {
+    @starting-style {
+      transform: translateY(100%);
+    }
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .search-pill {
+    transition: none;
+  }
+
+  .filter-dialog,
+  .filter-dialog[open],
+  .filter-dialog:not([open]) {
+    transform: none;
+
+    @starting-style {
+      transform: none;
+    }
   }
 }

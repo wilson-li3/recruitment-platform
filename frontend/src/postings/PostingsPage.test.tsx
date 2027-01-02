@@ -64,7 +64,9 @@ test('shows a row, and the rest once it is opened', async () => {
 
   fireEvent.click(row)
   expect(screen.getByText('Backend, Infra')).toBeVisible()
-  expect(screen.getByText('Fall, year unknown')).toBeVisible()
+  expect(
+    within(row.closest('article')!).getByText('Fall, year unknown'),
+  ).toBeVisible()
   expect(screen.getByText('2 sources')).toBeVisible()
   const link = screen.getByRole('link', { name: 'Open posting' })
   expect(link).toHaveAttribute('target', '_blank')
@@ -99,7 +101,7 @@ test('says what is hidden and can add it back', async () => {
     ),
   ).toBeInTheDocument()
 
-  click('Filter')
+  click(/^Filter/)
   choose('Also show', 'Hardware')
   await waitFor(() =>
     expect(lastParams().getAll('role_type')).toContain('hardware'),
@@ -121,7 +123,7 @@ test('keeps filters and sort in the url through back and clear all', async () =>
   const { lastParams } = renderPage()
   await screen.findByRole('button', { name: /Quill Labs/ })
 
-  click('Filter')
+  click(/^Filter/)
   choose('Term', 'Fall 2027 only')
   choose('Sort', 'Company A–Z')
   expect(window.location.search).toBe('?term=fall_2027&sort=company')
@@ -157,7 +159,7 @@ test('waits for typing to stop before searching', async () => {
 
 test('loads 100 at a time with a total', async () => {
   const { lastParams } = renderPage([posting()], 250)
-  expect(await screen.findByText(/250 postings/)).toBeInTheDocument()
+  expect(await screen.findByText(/^250 postings\./)).toBeInTheDocument()
   expect(lastParams().get('limit')).toBe('100')
   click('Load more')
   await waitFor(() => expect(lastParams().get('offset')).toBe('1'))
@@ -206,4 +208,35 @@ test('shows an error state with a retry', async () => {
     'Couldn’t load postings',
   )
   expect(screen.getByRole('button', { name: 'Try again' })).toBeInTheDocument()
+})
+
+test('opens search from its button, and escape closes and clears it', async () => {
+  const { lastParams } = renderPage()
+  await screen.findByRole('button', { name: /Quill Labs/ })
+  expect(screen.getByRole('button', { name: 'Search' })).toHaveAttribute(
+    'aria-expanded',
+    'false',
+  )
+
+  click('Search')
+  const input = screen.getByRole('searchbox')
+  expect(input).toHaveFocus()
+  fireEvent.change(input, { target: { value: 'data' } })
+  await waitFor(() => expect(lastParams().get('q')).toBe('data'))
+
+  fireEvent.keyDown(input, { key: 'Escape' })
+  expect(window.location.search).toBe('')
+  expect(input).toHaveValue('')
+  expect(screen.getByRole('button', { name: 'Search' })).toHaveFocus()
+})
+
+test('shows filters in a dialog that can be closed', async () => {
+  renderPage()
+  await screen.findByRole('button', { name: /Quill Labs/ })
+  expect(screen.queryByRole('dialog')).toBeNull()
+
+  click(/^Filter/)
+  expect(screen.getByRole('dialog', { name: 'Filters' })).toBeInTheDocument()
+  click('Show 1 posting')
+  expect(screen.queryByRole('dialog')).toBeNull()
 })

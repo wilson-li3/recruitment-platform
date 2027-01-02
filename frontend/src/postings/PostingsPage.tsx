@@ -1,6 +1,6 @@
-import { useEffect, useState } from 'react'
+import { useState } from 'react'
 import { usePostings, type Posting } from './api.ts'
-import FilterPanel from './FilterPanel.tsx'
+import FilterDialog from './FilterDialog.tsx'
 import {
   ALSO_SHOW,
   NO_FILTERS,
@@ -10,9 +10,8 @@ import {
 } from './filters.ts'
 import { groupByDay } from './format.ts'
 import PostingRow from './PostingRow.tsx'
+import SearchPill from './SearchPill.tsx'
 
-const SEARCH_DELAY = 300
-const WORD = 'min-h-11 text-muted hover:text-ink'
 const LINK = 'underline underline-offset-4'
 
 function hiddenSentence(show: string[]) {
@@ -26,44 +25,6 @@ function hiddenSentence(show: string[]) {
     .format(hidden)
     .replace(', and', ' and')
   return `${list.charAt(0).toUpperCase()}${list.slice(1)} roles are hidden.`
-}
-
-function SearchBox({
-  value,
-  onSearch,
-}: {
-  value: string
-  onSearch: (q: string) => void
-}) {
-  const [text, setText] = useState(value)
-  const [seen, setSeen] = useState(value)
-  // the url changed underneath us (back button, clear all)
-  if (value !== seen) {
-    setSeen(value)
-    setText(value)
-  }
-
-  useEffect(() => {
-    if (text === value) return
-    const timer = setTimeout(() => onSearch(text), SEARCH_DELAY)
-    return () => clearTimeout(timer)
-  }, [text, value, onSearch])
-
-  return (
-    <div className="mt-10">
-      <label htmlFor="q" className="block text-[15px] text-muted">
-        Company, title or location
-      </label>
-      <input
-        id="q"
-        type="search"
-        autoFocus
-        value={text}
-        onChange={(event) => setText(event.target.value)}
-        className="h-14 w-full border-b border-ink bg-transparent text-2xl"
-      />
-    </div>
-  )
 }
 
 function Results({
@@ -94,7 +55,6 @@ function Results({
 
 export default function PostingsPage() {
   const [filters, setFilters] = useFilters()
-  const [searchOpen, setSearchOpen] = useState(filters.q !== '')
   const [filtersOpen, setFiltersOpen] = useState(false)
   const query = usePostings(filters)
   const [search] = useState(
@@ -105,45 +65,42 @@ export default function PostingsPage() {
   const total = query.data?.pages.at(-1)?.total ?? 0
   const active = countActive(filters)
   const filtered = active > 0 || filters.q !== ''
-  const showSearch = searchOpen || filters.q !== ''
-
-  const toggleSearch = () => {
-    if (showSearch && filters.q) setFilters({ q: '' })
-    setSearchOpen(!showSearch)
-  }
+  const count = `${total.toLocaleString('en-US')} ${total === 1 ? 'posting' : 'postings'}`
 
   return (
-    <div className="mx-auto max-w-[888px] px-6 pt-18 pb-28">
-      <header className="flex flex-wrap items-center justify-between gap-x-8 gap-y-2">
-        <h1 className="text-xl font-semibold tracking-tight">Postings</h1>
-        <nav aria-label="Tools" className="flex gap-8">
-          <button
-            type="button"
-            className={WORD}
-            aria-expanded={showSearch}
-            onClick={toggleSearch}
-          >
-            Search
-          </button>
-          <button
-            type="button"
-            className={WORD}
-            aria-expanded={filtersOpen}
-            aria-controls="filters"
-            onClick={() => setFiltersOpen(!filtersOpen)}
-          >
-            {active ? `Filter (${active})` : 'Filter'}
-          </button>
-        </nav>
-      </header>
-
-      {showSearch && <SearchBox value={filters.q} onSearch={search} />}
-      {filtersOpen && (
-        <FilterPanel
-          filters={filters}
-          onChange={(patch) => setFilters(patch)}
-        />
-      )}
+    <div className="group/page mx-auto max-w-[888px] px-6 pt-18 pb-28">
+      {/* on a phone the open search pill takes the title's place */}
+      <h1 className="flex h-14 items-center text-xl font-semibold tracking-tight max-sm:group-has-data-[open=true]/page:invisible">
+        Postings
+      </h1>
+      {/* floats over the page and stays in reach while scrolling */}
+      <div className="sticky top-4 z-10 -mt-14 ml-auto flex w-fit gap-3">
+        <SearchPill value={filters.q} onSearch={search} />
+        <button
+          type="button"
+          aria-haspopup="dialog"
+          aria-expanded={filtersOpen}
+          aria-controls="filters"
+          onClick={() => setFiltersOpen(true)}
+          className="flex h-14 items-center gap-2 rounded-full bg-raised px-6 shadow-float transition-transform duration-150 ease-out-strong active:scale-[0.97]"
+        >
+          Filter
+          {active > 0 && (
+            <span className="flex size-6 items-center justify-center rounded-full bg-ink text-[13px] text-on-ink">
+              {active}
+            </span>
+          )}
+        </button>
+      </div>
+      <FilterDialog
+        open={filtersOpen}
+        onClose={() => setFiltersOpen(false)}
+        result={
+          query.isPlaceholderData || !query.data ? 'Done' : `Show ${count}`
+        }
+        filters={filters}
+        onChange={(patch) => setFilters(patch)}
+      />
 
       {query.data && total > 0 && (
         <p role="status" className="mt-18 text-xl leading-relaxed text-pretty">
