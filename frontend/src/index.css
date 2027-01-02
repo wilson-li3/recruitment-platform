@@ -2,12 +2,46 @@
 
 /* design tokens: restyle the app by changing these */
 @theme {
-  --font-sans: system-ui, sans-serif;
-  --color-surface: #fafafa;
-  --color-ink: #18181b;
-  --color-muted: #63636b;
+  --font-sans: 'Geist', system-ui, sans-serif;
+  --color-surface: #fbfbfa;
+  --color-ink: #1b1b1a;
+  --color-ink-hover: #3b3b39;
+  --color-muted: #6a6a67;
+  --color-line: #e6e6e3;
+  --color-on-ink: #ffffff;
+  --color-flag: #8a5a00;
+
+  /* company monograms: tint behind, mark on top */
+  --color-tint-1: #fbe0fa;
+  --color-mark-1: #7a2b78;
+  --color-tint-2: #d3f5e3;
+  --color-mark-2: #17603f;
+  --color-tint-3: #e9e2fc;
+  --color-mark-3: #503690;
+  --color-tint-4: #f8eac2;
+  --color-mark-4: #6b4e0c;
+  --color-tint-5: #cdf5f8;
+  --color-mark-5: #10606a;
+  --color-tint-6: #fddfd8;
+  --color-mark-6: #8a3220;
+  --color-tint-7: #d2f0fd;
+  --color-mark-7: #115a7c;
+  --color-tint-8: #fde8c4;
+  --color-mark-8: #74480a;
 }
 
 body {
-  @apply bg-surface text-ink font-sans;
+  @apply bg-surface text-ink font-sans text-[17px] leading-normal antialiased;
+}
+
+@layer base {
+  button:not(:disabled) {
+    cursor: pointer;
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--color-ink);
+    outline-offset: 4px;
+    border-radius: 4px;
+  }
 }
